@@ -1,8 +1,16 @@
-# Prob.js [![npm](https://img.shields.io/npm/v/prob.js.svg)](https://www.npmjs.com/package/prob.js) [![LICENSE](https://img.shields.io/npm/l/prob.js.svg)](https://raw.githubusercontent.com/bramp/prob.js/main/LICENSE)
+# Prob.js
 
-by [Andrew Brampton](https://bramp.net) 2016-2026
+Generate random numbers from different probability distributions.
 
-Generate random numbers from different probability distributions. [Demo](https://bramp.github.io/prob.js/).
+by Andrew Brampton ([bramp.net](https://bramp.net)) (c) 2016-2026
+
+[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/bramp)
+
+[![Test](https://github.com/bramp/prob.js/actions/workflows/test.yml/badge.svg)](https://github.com/bramp/prob.js/actions/workflows/test.yml) [![npm](https://img.shields.io/npm/v/prob.js.svg)](https://www.npmjs.com/package/prob.js) [![LICENSE](https://img.shields.io/npm/l/prob.js.svg)](https://raw.githubusercontent.com/bramp/prob.js/main/LICENSE)
+
+[Demo](https://bramp.github.io/prob.js/)
+
+---
 
 ## Use
 

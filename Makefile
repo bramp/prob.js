@@ -14,51 +14,49 @@
 #
 ################################################################################
 
-.PHONY: all test test-ci clean veryclean lint format fix upgrade
+.PHONY: all install format format-check analyze lint test test-ci fix upgrade check-upgrade site clean veryclean
 
 # Disable implicit rules
 .SUFFIXES:
 MAKEFLAGS += --no-builtin-rules
 
-NODE_MODULES := $(PWD)/node_modules/.bin
+NODE_MODULES := $(CURDIR)/node_modules/.bin
 
-all: install format lint test
+all: format-check analyze test
 
-install: node_modules
-
-node_modules: package.json
-	@which node > /dev/null || (echo "node is not installed" && exit 1)
-	@which npm > /dev/null || (echo "npm is not installed" && exit 1)
-
-	# NPM update needed.
-	npm install
-	touch -c $@
+install:
+	npm ci
 
 clean:
 	-rm -rf dist/*
 	-rm -rf coverage
+	-rm -rf build
 
 veryclean: clean
 	-rm -rf node_modules
 
-lint: node_modules
+format:
+	npx prettier --write .
+
+format-check:
+	npx prettier --check .
+
+analyze:
 	npm run lint
 
-format: node_modules
-	npm run format
+lint: analyze
 
-fix: node_modules
+fix:
 	npx eslint --fix .
-	npm run format
+	npx prettier --write .
 
 upgrade:
 	npm update
-	npm install
 
 check-upgrade:
 	npm outdated || true
 
-test: node_modules dist/prob-min.js
+test: dist/prob-min.js
 	# Unminified (with coverage)
 	npx c8 $(NODE_MODULES)/qunit \
 		--require ./tests/setup.js \
@@ -71,7 +69,7 @@ test: node_modules dist/prob-min.js
 
 	@echo [test] OK
 
-test-ci: install lint test
+test-ci: format-check analyze test
 
 site: dist/prob-min.js
 	@mkdir -p build/site
@@ -81,14 +79,14 @@ site: dist/prob-min.js
 	cp node_modules/random-js/dist/random-js.umd.min.js build/site/random.min.js
 	@echo [site] Built site in build/site/
 
-dist/prob.js: prob.js node_modules
+dist/prob.js: prob.js
 	$(eval VERSION := $(shell npx mversion | tail -n 1 | cut -d ' ' -f 2))
 	$(eval YEAR := $(shell date +%Y))
 	@mkdir -p dist
 	echo "/* Prob.js $(VERSION) (c) $(YEAR) Andrew Brampton. License: Apache 2.0 */" > $@
 	cat $< >> $@
 
-dist/prob-min.js dist/prob-min.js.map: dist/prob.js node_modules
+dist/prob-min.js dist/prob-min.js.map: dist/prob.js
 	@mkdir -p dist
 	cd dist && \
 	$(NODE_MODULES)/terser \
