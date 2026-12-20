@@ -8,7 +8,7 @@ by Andrew Brampton ([bramp.net](https://bramp.net)) (c) 2016-2026
 
 [![Test](https://github.com/bramp/prob.js/actions/workflows/test.yml/badge.svg)](https://github.com/bramp/prob.js/actions/workflows/test.yml) [![npm](https://img.shields.io/npm/v/prob.js.svg)](https://www.npmjs.com/package/prob.js) [![LICENSE](https://img.shields.io/npm/l/prob.js.svg)](https://raw.githubusercontent.com/bramp/prob.js/main/LICENSE)
 
-[Demo](https://bramp.github.io/prob.js/)
+[Demo](https://bramp.net/prob.js/)
 
 ---
 
